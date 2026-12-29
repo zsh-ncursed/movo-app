@@ -1995,7 +1995,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "19d2959a5c2084f9a44744e3ea12d6dbbebaec463daf208fa51ef2bdc88dd4b7"
 dependencies = [
  "meridian-config-derive",
- "meridian-dirs",
+ "meridian-dirs 0.7.0",
  "meridian-files",
  "rustix",
  "serde",
@@ -2024,7 +2024,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9e37768b46e34ff8f021e8868acb43d16d2c83844d3c1fcaad81312c0ed9a0b4"
 dependencies = [
  "libc",
- "meridian-dirs",
+ "meridian-dirs 0.7.0",
  "meridian-files",
  "rustix",
  "serde",
@@ -2049,6 +2049,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "24b4ea8d84f94200cf0e7480150ab1cea0c5363fd2243895047a212be3311c11"
 
 [[package]]
+name = "meridian-dirs"
+version = "0.9.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "99c13ca535452e9da150e3ff9ba265d9cd1e3087a5a3e0a32a6bedcbe6fd55ee"
+
+[[package]]
 name = "meridian-files"
 version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2057,7 +2063,7 @@ dependencies = [
  "async-io",
  "jiff",
  "md-5",
- "meridian-dirs",
+ "meridian-dirs 0.7.0",
  "rustix",
  "tempfile",
  "thiserror",
@@ -2071,7 +2077,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e1c998486cfb1173860ad4c77beee45e7795e94a065b1d0acf4b0ced44703599"
 dependencies = [
  "fluent-bundle",
- "meridian-dirs",
+ "meridian-dirs 0.7.0",
+ "tracing",
+ "unic-langid",
+]
+
+[[package]]
+name = "meridian-i18n"
+version = "0.9.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c728009008c1922617934398ae725527845c7e8e64c30892aef7576e4356988b"
+dependencies = [
+ "fluent-bundle",
+ "meridian-dirs 0.9.0",
  "tracing",
  "unic-langid",
 ]
@@ -2082,7 +2100,7 @@ version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2983562eef68a3844faa204461e089bd0864b44f87f213294d4890ae1695f8e6"
 dependencies = [
- "meridian-dirs",
+ "meridian-dirs 0.7.0",
 ]
 
 [[package]]
@@ -2221,7 +2239,7 @@ dependencies = [
  "futures-util",
  "meridian-accent",
  "meridian-config",
- "meridian-dirs",
+ "meridian-dirs 0.7.0",
  "meridian-loop",
  "tracing",
  "zbus",
@@ -2254,9 +2272,9 @@ dependencies = [
  "meridian-config",
  "meridian-desktop",
  "meridian-device",
- "meridian-dirs",
+ "meridian-dirs 0.7.0",
  "meridian-files",
- "meridian-i18n",
+ "meridian-i18n 0.7.0",
  "meridian-loop",
  "meridian-media",
  "meridian-motion",
@@ -2352,7 +2370,7 @@ version = "0.7.3"
 dependencies = [
  "log",
  "meridian-desktop",
- "meridian-i18n",
+ "meridian-i18n 0.9.0",
  "meridian-picture",
  "meridian-toolkit",
  "movo-core",
