@@ -1333,8 +1333,18 @@ internal fun matchingPreparedStream(
 internal fun wantsEpisodes(series: Boolean, listedFor: Long?, translatorId: Long) =
     series && translatorId != listedFor
 
-internal fun preferredTranslator(translators: List<Translator>, translatorId: Long?) =
-    translators.firstOrNull { it.id == translatorId } ?: translators.firstOrNull()
+internal fun preferredTranslator(translators: List<Translator>, translatorId: Long?): Translator? {
+    // Never land on a premium voice-over by default: the provider serves a
+    // subscription teaser instead of the film for a stream a free account
+    // cannot play, so default to the first free voice-over and let the user
+    // pick a premium one from the chooser explicitly.
+    val requested = translatorId?.let { id -> translators.firstOrNull { it.id == id } }
+    return when {
+        requested != null && !requested.premium -> requested
+        else -> translators.firstOrNull { !it.premium }
+            ?: (requested ?: translators.firstOrNull())
+    }
+}
 
 @Composable
 internal fun Translator.label(): String {
